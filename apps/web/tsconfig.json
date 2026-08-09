@@ -7,6 +7,9 @@
       "@react-workshop/ui/button": ["../../packages/ui/src/button/button.tsx"],
       "@react-workshop/ui/card": ["../../packages/ui/src/card/card.tsx"],
       "@react-workshop/ui/input": ["../../packages/ui/src/input/input.tsx"],
+      "@react-workshop/ui/badge": ["../../packages/ui/src/badge/badge.tsx"],
+      "@react-workshop/ui/select": ["../../packages/ui/src/select/select.tsx"],
+      "@react-workshop/ui/textarea": ["../../packages/ui/src/textarea/textarea.tsx"],
       "@react-workshop/ui/styles.css": ["../../packages/ui/src/styles.css"]
     }
   },

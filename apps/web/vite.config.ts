@@ -24,6 +24,18 @@ export default defineConfig({
         replacement: resolve(__dirname, "../../packages/ui/src/input/input.tsx")
       },
       {
+        find: "@react-workshop/ui/badge",
+        replacement: resolve(__dirname, "../../packages/ui/src/badge/badge.tsx")
+      },
+      {
+        find: "@react-workshop/ui/select",
+        replacement: resolve(__dirname, "../../packages/ui/src/select/select.tsx")
+      },
+      {
+        find: "@react-workshop/ui/textarea",
+        replacement: resolve(__dirname, "../../packages/ui/src/textarea/textarea.tsx")
+      },
+      {
         find: "@react-workshop/http-client",
         replacement: resolve(__dirname, "../../packages/http-client/src/index.ts")
       }

@@ -1,10 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
 @import "@react-workshop/ui/styles.css";
+
+@theme {
+  --color-brand: #b88e2f;
+  --color-beige: #f9f1e7;
+  --color-cream: #fff3e3;
+  --color-product: #f4f5f7;
+  --color-dark: #3a3a3a;
+  --color-muted: #898989;
+  --color-line: #d9d9d9;
+  --color-danger: #e97171;
+  --color-fresh: #2ec1ac;
+  --font-sans: "Poppins", Arial, sans-serif;
+}
 
 body {
   margin: 0;
   min-width: 320px;
-  background: #f4f4f5;
-  color: #18181b;
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-sans);
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }

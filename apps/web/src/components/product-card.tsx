@@ -36,6 +36,11 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
           src={product.thumbnail}
           alt={product.name}
         />
+        {product.badge ? (
+          <Badge variant={getBadgeVariant(product.badge)} className="absolute right-6 top-6">
+            {product.badge}
+          </Badge>
+        ) : null}
         <div className="p-4">
           <h3 className="text-2xl font-semibold text-dark">{product.name}</h3>
           {product.description ? (
@@ -51,16 +56,11 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
           </div>
         </div>
       </Link>
-      {product.badge ? (
-        <Badge variant={getBadgeVariant(product.badge)} className="absolute right-6 top-6">
-          {product.badge}
-        </Badge>
-      ) : null}
-      <div className="absolute inset-0 hidden place-items-center bg-[#3a3a3a]/70 group-hover:grid">
+      <div className="pointer-events-none absolute inset-0 hidden place-items-center bg-[#3a3a3a]/70 group-hover:grid">
         <div className="grid justify-items-center gap-6">
           <button
             type="button"
-            className="bg-white px-14 py-3 font-semibold text-brand"
+            className="pointer-events-auto bg-white px-14 py-3 font-semibold text-brand"
             onClick={() => onAddToCart?.(product)}
           >
             Add to cart

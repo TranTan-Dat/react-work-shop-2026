@@ -69,6 +69,20 @@ describe("ProductCard", () => {
     expect(screen.getByTestId("current-path")).toHaveTextContent("/product/asgaard-sofa");
   });
 
+  it("navigates when the product badge is clicked", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <MemoryRouter>
+        <ProductCard product={product} />
+        <CurrentPath />
+      </MemoryRouter>
+    );
+
+    await user.click(screen.getByText("New"));
+    expect(screen.getByTestId("current-path")).toHaveTextContent("/product/asgaard-sofa");
+  });
+
   it("calls onAddToCart with the product when the button is clicked", async () => {
     const onAddToCart = vi.fn();
     renderCard({}, onAddToCart);

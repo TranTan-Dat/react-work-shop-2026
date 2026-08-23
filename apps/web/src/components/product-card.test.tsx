@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, useLocation } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { ProductCard, type ProductCardProduct } from "./product-card";
 
@@ -49,8 +49,24 @@ describe("ProductCard", () => {
 
   it("links to the product detail page", () => {
     renderCard();
-    const links = screen.getAllByRole("link", { name: /Asgaard Sofa/i });
-    expect(links[0]).toHaveAttribute("href", "/product/asgaard-sofa");
+    const link = screen.getByRole("link", { name: /Asgaard Sofa/i });
+    expect(link).toHaveAttribute("href", "/product/asgaard-sofa");
+    expect(link).toHaveTextContent("Stylish cafe chair");
+    expect(link).toHaveTextContent("Rp 25.000.000");
+  });
+
+  it("navigates when the product information is clicked", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <MemoryRouter>
+        <ProductCard product={product} />
+        <CurrentPath />
+      </MemoryRouter>
+    );
+
+    await user.click(screen.getByText("Stylish cafe chair"));
+    expect(screen.getByTestId("current-path")).toHaveTextContent("/product/asgaard-sofa");
   });
 
   it("calls onAddToCart with the product when the button is clicked", async () => {
@@ -65,3 +81,7 @@ describe("ProductCard", () => {
     expect(screen.getByText("Sale")).toBeInTheDocument();
   });
 });
+
+function CurrentPath() {
+  return <output data-testid="current-path">{useLocation().pathname}</output>;
+}

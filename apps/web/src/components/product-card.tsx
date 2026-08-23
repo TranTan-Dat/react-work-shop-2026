@@ -20,9 +20,15 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product, onAddToCart }: ProductCardProps) {
+  const detailLink = `/product/${product.slug}`;
+
   return (
     <article className="group relative overflow-hidden bg-product">
-      <Link to={`/product/${product.slug}`}>
+      <Link
+        aria-label={`View ${product.name} details`}
+        className="block"
+        to={detailLink}
+      >
         <img
           className="h-[301px] w-full object-cover"
           decoding="async"
@@ -30,28 +36,26 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
           src={product.thumbnail}
           alt={product.name}
         />
+        <div className="p-4">
+          <h3 className="text-2xl font-semibold text-dark">{product.name}</h3>
+          {product.description ? (
+            <p className="mt-2 line-clamp-1 font-medium text-[#898989]">{product.description}</p>
+          ) : null}
+          <div className="mt-2 flex flex-wrap items-center gap-4">
+            <strong className="text-xl font-semibold text-dark">{product.priceLabel}</strong>
+            {product.originalPriceLabel ? (
+              <span className="text-base text-[#b0b0b0] line-through">
+                {product.originalPriceLabel}
+              </span>
+            ) : null}
+          </div>
+        </div>
       </Link>
       {product.badge ? (
         <Badge variant={getBadgeVariant(product.badge)} className="absolute right-6 top-6">
           {product.badge}
         </Badge>
       ) : null}
-      <div className="p-4">
-        <h3 className="text-2xl font-semibold text-dark">
-          <Link to={`/product/${product.slug}`}>{product.name}</Link>
-        </h3>
-        {product.description ? (
-          <p className="mt-2 line-clamp-1 font-medium text-[#898989]">{product.description}</p>
-        ) : null}
-        <div className="mt-2 flex flex-wrap items-center gap-4">
-          <strong className="text-xl font-semibold text-dark">{product.priceLabel}</strong>
-          {product.originalPriceLabel ? (
-            <span className="text-base text-[#b0b0b0] line-through">
-              {product.originalPriceLabel}
-            </span>
-          ) : null}
-        </div>
-      </div>
       <div className="absolute inset-0 hidden place-items-center bg-[#3a3a3a]/70 group-hover:grid">
         <div className="grid justify-items-center gap-6">
           <button

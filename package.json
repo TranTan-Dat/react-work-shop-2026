@@ -29,6 +29,12 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
-    ]
+    ],
+    "overrides": {
+      "esbuild@<0.28.1": "0.28.2",
+      "@vitest/mocker@<4.1.12": "4.1.12",
+      "minimatch@<11.0.1": "11.0.1",
+      "glob@<14.0.2": "14.0.2"
+    }
   }
 }

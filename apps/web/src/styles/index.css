@@ -1,0 +1,40 @@
+@import "@react-workshop/ui/styles.css";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-logo: "Montserrat", "Poppins", sans-serif;
+
+  --color-brand: #b88e2f;
+  --color-brand-dark: #9d7626;
+  --color-beige: #f9f1e7;
+  --color-feature: #faf3ea;
+  --color-cream: #fff3e3;
+  --color-product: #f4f5f7;
+  --color-dark: #3a3a3a;
+  --color-ink: #242424;
+  --color-muted: #898989;
+  --color-subtle: #9f9f9f;
+  --color-line: #d9d9d9;
+  --color-danger: #e97171;
+  --color-fresh: #2ec1ac;
+  --color-star: #ffc700;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #fff;
+    color: #000;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}

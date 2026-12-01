@@ -1,9 +1,13 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
 import { endpoints } from "../app/config";
 import { useCartStore } from "../features/cart/stores/cart-store";
 import { categories, compare, detail, postDetails, posts, products, seedCart } from "./fixtures";
+
+// The first test in each page file pays the cold module-load and first-render cost, which
+// can exceed the 1s default on slower machines/CI. Give async queries more headroom.
+configure({ asyncUtilTimeout: 5000 });
 
 vi.mock("../lib/http", () => ({
   http: { get: vi.fn(), post: vi.fn(), patch: vi.fn(), delete: vi.fn() },

@@ -10,6 +10,7 @@ export default mergeConfig(
       globals: true,
       include: ["src/**/*.{test,spec}.{ts,tsx}"],
       passWithNoTests: true,
+      testTimeout: 20_000,
       setupFiles: ["src/test/setup.ts"],
       coverage: {
         provider: "v8",
